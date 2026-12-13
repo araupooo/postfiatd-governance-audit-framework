@@ -26,7 +26,7 @@ Labels: **SIMULATED** = produced by the harness;
   with amendment-blocked enforcement. There is no undo. The safety
   must therefore be pre-activation: the 14-day hold, veto, and
   DefaultNo gating are the only brakes.
-- **Controls:** C18 (UNMEASURED — absent), C16, C17.
+- **Controls:** C18 (MEASURED-ABSENT per delta check), C16, C17.
 
 ### F2 — The 14-day amendment wait is too slow for an active exploit (G4)
 
@@ -124,7 +124,7 @@ Labels: **SIMULATED** = produced by the harness;
   issuance and fee flows suggest economic activity will need one),
   that is a new governance surface with no precedent in the assessed
   code. Do not assume treasury controls exist because fee votes do.
-- **Controls:** C15 (UNMEASURED — absent), C13.
+- **Controls:** C15 (MEASURED-ABSENT per delta check), C13.
 
 ### F7 — Amendment-blocked validators shrink the safety margin (G9)
 
@@ -235,3 +235,24 @@ Labels: **SIMULATED** = produced by the harness;
   online, all publishers are up, and support is comfortably above the
   bar. Every other finding in this report is about what happens when
   one of those conditions breaks.
+
+## Delta addendum — C14, C15, C18 resolved
+
+See `docs/control-delta-c14-c15-c18.md` for full dispositions.
+
+- **C14 fee burn: PASS (MEASURED, source-level).** Deduction
+  Transactor.cpp:445, destruction Transactor.cpp:1420 via
+  ApplyContext.h:131, ledger total decremented Ledger.h:235; 0 hits
+  for validator-reward/block-reward/coinbase in `src/`+`include/`.
+  Raw output `outputs/c14-fee-burn.log` (SHA-256
+  `395c21c8c05358d28592e6547d351f805066f219e3a42b6dedc5f0d9dea8b8a9`).
+- **C15 treasury: MEASURED-ABSENT.** 0 hits for
+  treasury/sfTreasury/treasuryAccount in `src/`, `include/`, `docs/`.
+  F6 stands: fee votes are the only economic control. Raw output
+  `outputs/c15-treasury.log` (SHA-256 `8185a1dee57013e1b19c9f011b4debd45aa7ecac0ff4430ef6303c35b6e6cfbf`).
+- **C18 amendment rollback: MEASURED-ABSENT.** One-way switch
+  AmendmentTable.cpp:297-302; no disable path in production source.
+  F1 stands. Binary rollback (docs/RELEASE.md:79-87) and
+  pre-activation `Supported::no` pullback are not amendment rollback.
+  Raw output `outputs/c18-rollback.log` (SHA-256
+  `95e6e5bf0b4cd051b57a92bfaf3279cb9390d52f366fbf2c1ecba71b7426b2e9`).

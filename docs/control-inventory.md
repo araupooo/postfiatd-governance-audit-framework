@@ -37,8 +37,8 @@ citation for each control.
 | ID | Control | Source | Scenarios | Status |
 |---|---|---|---|---|
 | C13 | Fee vote (trusted-only, flag ledger, most-voted value) | FeeVoteImpl.cpp:70-85, 196-280 | G5,G8 | PARTIAL |
-| C14 | Fee burn / no validator subsidy | Whitepaper Abstract, §1.1 | — | UNMEASURED |
-| C15 | Treasury control | ABSENT (0 hits in src/ and in the whitepaper) | G5 | UNMEASURED |
+| C14 | Fee burn / no validator subsidy | Transactor.cpp:445, 1415-1420; ApplyContext.h:129-132; Ledger.h:233-236 | delta check | MEASURED |
+| C15 | Treasury control | ABSENT (0 hits in src/, include/, docs/ — delta check) | G5 | MEASURED-ABSENT |
 
 ## Domain 4 — Upgrade procedures
 
@@ -51,28 +51,33 @@ citation for each control.
 
 | ID | Control | Source | Scenarios | Status |
 |---|---|---|---|---|
-| C18 | Amendment rollback | ABSENT (no path in code; xrpl.org: new amendment only) | G4 | UNMEASURED |
+| C18 | Amendment rollback | ABSENT (one-way switch AmendmentTable.cpp:297-302; no disable path — delta check) | G4 | MEASURED-ABSENT |
 
 ## Totals
 
-19 controls: **15 MEASURED, 1 PARTIAL (C13), 3 UNMEASURED
-(C14, C15, C18)**.
+19 controls: **16 MEASURED, 1 PARTIAL (C13), 2 MEASURED-ABSENT
+(C15, C18), 0 UNMEASURED** (delta: C14/C15/C18 resolved; see
+`docs/control-delta-c14-c15-c18.md`).
 
-## Notes on the unmeasured controls
+## Notes on the delta-resolved controls (formerly unmeasured)
 
-- **C14 (fee burn):** the harness submits no transactions, so no fee
-  is collected or burned in any scenario. The invariant is OBSERVED
-  only — the whitepaper states "every native fee burns, no validator
-  reward exists". The code path that destroys collected fees was not
-  traced to a single function in this pack; do not cite C14 as
-  harness-verified.
+- **C14 (fee burn):** MEASURED by source check in the delta: fee
+  deducted in `Transactor::payFee()` (Transactor.cpp:445), destroyed
+  via `ctx_.destroyXRP(fee)` (Transactor.cpp:1420), ledger total
+  decremented at Ledger.h:235; no validator-reward path found.
+  Evidence: `outputs/c14-fee-burn.log`. Still not harness-verified
+  with a live transaction — the measurement is source-level.
 - **C15 (treasury):** there is no mechanism to exercise. The absence
-  itself is the finding, verified by exhaustive search (0 hits for
-  "treasury" in `src/` and in the 677-line whitepaper).
+  itself is the finding, re-measured by delta check: 0 hits for
+  "treasury"/`sfTreasury`/`treasuryAccount` in `src/`, `include/`
+  and `docs/` (`outputs/c15-treasury.log`); whitepaper absence
+  carried from the baseline fetch.
 - **C18 (amendment rollback):** there is no mechanism to exercise.
-  The absence itself is the finding, verified against the code (no
-  rollback path) and the xrpl.org statement that disabling a passed
-  amendment requires a new amendment.
+  The absence itself is the finding, measured by delta check: one-way switch
+  (AmendmentTable.cpp:297-302), no `s.enabled = false`, `rollback`,
+  `unEnable` or `disableFeature` in production source
+  (`outputs/c18-rollback.log`); binary rollback and pre-activation
+  `Supported::no` pullback are distinct and excluded there.
 
 ## Notes on the partial control
 
