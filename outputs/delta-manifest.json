@@ -1,0 +1,25 @@
+{
+  "baseline_audit_commit": "7ff7cf218abdea234214d6f8faeaad17e90d504c",
+  "files": {
+    "docs/claim-evidence-index.md": "dc3295968b06e52aa9494351ee2fb6631a2bc24350b3c4e1483f06907f61d855",
+    "docs/control-delta-c14-c15-c18.md": "c56a4c6f6d9ee7207b9bc5e785ad343b9b5c1e59aff4d2cb0e4e021580219062",
+    "docs/control-inventory.md": "0711c2514122166f2c0594f57a32432a5b5df18a99b4e3f8312ef0c6b5c01ada",
+    "docs/findings-report.md": "2dc2546f4e00b141acccb700d8ed0965affdc8b710a13975ab2c788f0c5b2046",
+    "docs/integration-decision-record.md": "5b3eb2227633bf47ea0708f3ca708ffc3573b62c27cb36865f1c75516daef3aa",
+    "outputs/c14-fee-burn.log": "395c21c8c05358d28592e6547d351f805066f219e3a42b6dedc5f0d9dea8b8a9",
+    "outputs/c15-treasury.log": "8185a1dee57013e1b19c9f011b4debd45aa7ecac0ff4430ef6303c35b6e6cfbf",
+    "outputs/c18-rollback.log": "95e6e5bf0b4cd051b57a92bfaf3279cb9390d52f366fbf2c1ecba71b7426b2e9",
+    "outputs/fresh-clone-delta-reproduction.log": "d44d0b7938304c29729bfa71698ece3916082f7a6fc3545b1ff57285dd08f0d4",
+    "outputs/pinned-source-excerpts.json": "8ebef201a9597a9f59387327fdf2df8547908f6b8f142aa8756951bb087bce9f",
+    "scripts/check_c14_fee_burn.py": "77d285e800e04642223233a96a73826b7139f590bc9e3146585de538d168c591",
+    "scripts/check_c15_treasury.py": "fd65b386ead17921528653e03d489a7b2903294b33ee465f5d6bd3d9bf2e71a5",
+    "scripts/check_c18_rollback.py": "a940633ef0cdc9d8ef0c883b8694d82d31802b897493de08c7625a6cb1bd74fe"
+  },
+  "note": "SHA-256 of every delta file except this manifest and SHA256SUMS-delta (which hashes this manifest).",
+  "pinned_postfiatd_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "verdicts": {
+    "C14": "PASS MEASURED",
+    "C15": "MEASURED-ABSENT",
+    "C18": "MEASURED-ABSENT"
+  }
+}

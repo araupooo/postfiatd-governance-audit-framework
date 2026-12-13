@@ -1,0 +1,39 @@
+Fresh-copy reproduction — C14/C15/C18 delta
+Setup: baseline pack copied to a fresh directory, delta files overlaid at their repository paths.
+POSTFIATD_SRC = local checkout of postfiatorg/postfiatd at 0085a1ff885d6a446369cf73a4430f75af22be55 (HEAD verified before the run).
+python3 --version -> Python 3.12.3
+
+$ python3 scripts/check_c14_fee_burn.py "$POSTFIATD_SRC"
+exit_code=0
+VERDICT PASS MEASURED fee deducted in payFee, destroyed via destroyXRP/rawDestroyXRP, ledger total drops decremented; no validator-reward/coinbase path found
+expected_sha256(outputs/c14-fee-burn.log)=395c21c8c05358d28592e6547d351f805066f219e3a42b6dedc5f0d9dea8b8a9
+actual_sha256(stdout)=395c21c8c05358d28592e6547d351f805066f219e3a42b6dedc5f0d9dea8b8a9
+match=true
+
+$ python3 scripts/check_c14_fee_burn.py /tmp/no-such-source
+exit_code=2
+VERDICT UNTESTABLE
+
+$ python3 scripts/check_c15_treasury.py "$POSTFIATD_SRC"
+exit_code=0
+VERDICT MEASURED-ABSENT no treasury mechanism in src/, include/ or docs/ at the pinned commit; fee vote is the only economic control traced
+expected_sha256(outputs/c15-treasury.log)=8185a1dee57013e1b19c9f011b4debd45aa7ecac0ff4430ef6303c35b6e6cfbf
+actual_sha256(stdout)=8185a1dee57013e1b19c9f011b4debd45aa7ecac0ff4430ef6303c35b6e6cfbf
+match=true
+
+$ python3 scripts/check_c15_treasury.py /tmp/no-such-source
+exit_code=2
+VERDICT UNTESTABLE
+
+$ python3 scripts/check_c18_rollback.py "$POSTFIATD_SRC"
+exit_code=0
+VERDICT MEASURED-ABSENT enabled amendment is a one-way switch; no disable/rollback path in production source (src/xrpld, include); veto and lost-majority act only before enablement
+expected_sha256(outputs/c18-rollback.log)=95e6e5bf0b4cd051b57a92bfaf3279cb9390d52f366fbf2c1ecba71b7426b2e9
+actual_sha256(stdout)=95e6e5bf0b4cd051b57a92bfaf3279cb9390d52f366fbf2c1ecba71b7426b2e9
+match=true
+
+$ python3 scripts/check_c18_rollback.py /tmp/no-such-source
+exit_code=2
+VERDICT UNTESTABLE
+
+RESULT PASS fresh-copy checks reproduce committed logs byte-for-byte; missing source yields UNTESTABLE exit 2

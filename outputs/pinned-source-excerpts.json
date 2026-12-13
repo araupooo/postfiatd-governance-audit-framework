@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "cited_spans": "445-478 payFee deduction; 1415-1420 destroyXRP call",
+      "git_blob_sha1": "fb84c40ff2e300e756bee1b4e3d3b995c44d343d",
+      "lines": 1437,
+      "path": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/tx/detail/Transactor.cpp",
+      "sha256": "f68aed0f1eb6e592100bfcf3a7e5ef4e28c1e77ddc5cdcdc4dc3a7502fd625f4"
+    },
+    {
+      "cited_spans": "129-132 destroyXRP forwarding",
+      "git_blob_sha1": "0344771a43d579d0551db7dcc648a2846b70773e",
+      "lines": 164,
+      "path": "src/xrpld/app/tx/detail/ApplyContext.h",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/tx/detail/ApplyContext.h",
+      "sha256": "241631146bf1f4fc5547b5b3833639da773709e463bb56b4db7776d9c2873e31"
+    },
+    {
+      "cited_spans": "546-549 dropsDestroyed accumulation",
+      "git_blob_sha1": "0c082a39215071aa0620c57fbec960f32008566c",
+      "lines": 701,
+      "path": "src/libxrpl/ledger/ApplyStateTable.cpp",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/libxrpl/ledger/ApplyStateTable.cpp",
+      "sha256": "d7b89888f5ea3306e9dc9fc32a7c96360d64aed5e61edf39d4f0201eca4eb3ab"
+    },
+    {
+      "cited_spans": "233-236 info_.drops -= fee",
+      "git_blob_sha1": "552f59ff19c171d8e216b2761cc0a4e8f928f1dd",
+      "lines": 483,
+      "path": "src/xrpld/app/ledger/Ledger.h",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/ledger/Ledger.h",
+      "sha256": "a774ae8608fab05260de0154918f34e65da6cef094f656c58f2fa1202bd89786"
+    },
+    {
+      "cited_spans": "fee-vote control (C13); no treasury counterpart",
+      "git_blob_sha1": "85b5791d675a287ff2ceafb6f786768cbeac7889",
+      "lines": 345,
+      "path": "src/xrpld/app/misc/FeeVoteImpl.cpp",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/misc/FeeVoteImpl.cpp",
+      "sha256": "39fb77c498f7e67612544fda4872197fdb0c692260a2304571649064c6970fe8"
+    },
+    {
+      "cited_spans": "297-302 one-way switch; 736-780 veto/unVeto/enable",
+      "git_blob_sha1": "b13e40c3aed1ec8dbd9ec68a464caa5f512f113f",
+      "lines": 1084,
+      "path": "src/xrpld/app/misc/detail/AmendmentTable.cpp",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/misc/detail/AmendmentTable.cpp",
+      "sha256": "17442288c19bbf1cf0da1a85e596e3add6218757ec91a22f353cd03e2edbaf33"
+    },
+    {
+      "cited_spans": "308-380 got/lost majority and enable; no removal from sfAmendments",
+      "git_blob_sha1": "9079934b0434c4a43e3979e0d257b29962d1c132",
+      "lines": 752,
+      "path": "src/xrpld/app/tx/detail/Change.cpp",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/tx/detail/Change.cpp",
+      "sha256": "0adcc813ae9cf1d915d77e45b5e2c7e8f780b44a2daea91ef3a06f87706a0150"
+    },
+    {
+      "cited_spans": "127-131 EnableAmendment flags (got/lost majority only)",
+      "git_blob_sha1": "9aece5eb2243b5cf6e4184964b21771e85621873",
+      "lines": 318,
+      "path": "include/xrpl/protocol/TxFlags.h",
+      "permalink": "https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/include/xrpl/protocol/TxFlags.h",
+      "sha256": "71d6184a9804c5deb7a4aa39bbc682e4f23f16d3c7cdeede59ea3ea8d2c74196"
+    }
+  ],
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "repository": "postfiatorg/postfiatd"
+}

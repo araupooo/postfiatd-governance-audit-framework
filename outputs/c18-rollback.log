@@ -1,0 +1,13 @@
+CONTROL C18 amendment rollback
+PINNED_COMMIT 0085a1ff885d6a446369cf73a4430f75af22be55
+SOURCE_PRESENT yes
+ANCHOR src/xrpld/app/misc/detail/AmendmentTable.cpp needle='it can never be disabled' lines=[299] sha256=17442288c19bbf1cf0da1a85e596e3add6218757ec91a22f353cd03e2edbaf33
+ANCHOR src/xrpld/app/misc/detail/AmendmentTable.cpp needle='s.enabled = true;' lines=[770] sha256=17442288c19bbf1cf0da1a85e596e3add6218757ec91a22f353cd03e2edbaf33
+ANCHOR src/xrpld/app/tx/detail/Change.cpp needle='amendments.push_back(amendment);' lines=[358] sha256=0adcc813ae9cf1d915d77e45b5e2c7e8f780b44a2daea91ef3a06f87706a0150
+ANCHOR include/xrpl/protocol/TxFlags.h needle='tfGotMajority' lines=[128, 131] sha256=71d6184a9804c5deb7a4aa39bbc682e4f23f16d3c7cdeede59ea3ea8d2c74196
+ANCHOR include/xrpl/protocol/TxFlags.h needle='tfLostMajority' lines=[129, 131] sha256=71d6184a9804c5deb7a4aa39bbc682e4f23f16d3c7cdeede59ea3ea8d2c74196
+SEARCH term='disableFeature' count=0
+SEARCH term='rollback' count=0
+SEARCH term='s\\.enabled = false' count=0
+SEARCH term='unEnable' count=0
+VERDICT MEASURED-ABSENT enabled amendment is a one-way switch; no disable/rollback path in production source (src/xrpld, include); veto and lost-majority act only before enablement
